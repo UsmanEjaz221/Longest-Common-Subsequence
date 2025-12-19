@@ -4,6 +4,7 @@
 #include <sstream>
 #include <vector>
 #include <algorithm>
+#include <chrono>
 using namespace std;
 
 int LCS(string str1, string str2) {
@@ -43,6 +44,7 @@ int main(){
     }
     int n = data.size();
     vector<vector<int>> lcsTable(n, vector<int>(n, 0));
+    vector<vector<double>> timeTable(n, vector<double>(n, 0.0));
 
     // checking
     // cout << data[0][1] << endl;
@@ -51,7 +53,18 @@ int main(){
     for (int i = 0; i < data.size(); i++) {
         for (int j = 0; j < data.size(); j++) {
             if (data[i].size() > 1 && data[j].size() > 1){
+
+                auto start = chrono::high_resolution_clock::now();
+
                 lcsTable[i][j] = LCS(data[i][1], data[j][1]);
+
+                auto end = chrono:: high_resolution_clock::now();
+                chrono::duration<double> elapsed = end - start;
+
+                cout << "Computation time for sequence: [" 
+                     << i << "][" << j << "]: "
+                     << elapsed.count() << " seconds\n\n";
+                timeTable[i][j] = elapsed.count();
             }
         }
     }
@@ -63,6 +76,14 @@ int main(){
         }
         cout << endl;
     }
+    cout << "\n=========== Time Table (seconds) ==========\n";
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            cout << timeTable[i][j] << " ";
+        }
+        cout << endl;
+    }
+
     
     return 0;
 }
